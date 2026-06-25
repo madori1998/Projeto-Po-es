@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poções e Soluções | Gerenciamento</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Almendra+Display&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=MedievalSharp&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="/css/gerencia.css">
+</head>
+<body>
+
+    <aside>
+        <nav class="menu">
+            <img id ="logo" src="/images/logo.png">
+            <ul class="menu-lateral">
+                <li class="item-menu" id="bt-cadastro">Cadastrar</li>
+                <li class="item-menu" id="bt-excluir">Excluir</li>
+                <li class="item-menu" id="bt-editar">Editar</li>
+                <li class="item-menu" id="bt-estoque">Estoque</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="container">
+
+        <header class="cabecalho">
+            <h1 id="saudacao">Bem-vinda, Annabelle Merigold!</h1>
+        </header>
+
+        <section class="secao cadastro edicao oculto">
+            <h2 id="titulo-formulario" class="titulo-secao" ></h2>
+            <form class="formulario" id="form-cadastro" enctype="multipart/form-data">
+                <h3 id="nome-fomulario">Informações da Poção</h3>
+
+                <div id="formulario-campo1">
+                    <div id="espaco-texto">
+                        <div>
+                            <div>
+                                <input type="text" id="fnome" name="nome" placeholder="Nome" autocomplete="off">
+                            </div>
+                            <div>
+                                <ul id="lista-sugestoes" class="oculto"></ul>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <input type="number" id="fvalor" name="preco" placeholder="Valor" step="0.01">
+                        </div>
+                    </div>
+                    <div id="espaco-imagem">
+                        <label for="fimagem" class="botao-upload">
+                            <span id="texto-upload">Adicionar Foto</span>
+                            <img id="img-upload" src="/images/botao_upload.png">
+                        </label>
+                        <input type="file" id="fimagem" name="imagem" alt="Enviar imagem"> 
+                    </div>
+                </div>
+
+                <div id="formulario-campo2">
+                    <textarea id="fdescricao" name="descricao" placeholder="Descreva a sua poção para os clientes"></textarea>
+                </div>
+
+                <div id="formulario-envio">
+                    <input class="botao" type="submit" id="fenviar">
+                </div>
+            </form>
+        </section>
+
+        <section class="secao exclusao oculto">
+            <div class="cartoes"></div>
+            <button class="botao" id="bt-excluir-pocao">Excluir</button>
+        </section>
+
+        <section class="secao estoque oculto">
+            <div class="cartoes">
+
+            </div>
+                
+        </section>
+    </main>
+
+    <script src="/js/gerencia_pocao.js"></script>
+    <script src="/js/navegacao_lateral.js"></script>
+
+</body>
+</html>

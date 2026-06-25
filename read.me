@@ -1,0 +1,67 @@
+# Atividade Prática 2 - Loja de Poções 
+
+Este projeto prático consiste em um sistema de comércio eletrônico temático, focado na aplicação de conceitos de arquitetura Cliente-Servidor, persistência de dados (CRUD) e comunicação assíncrona baseada em AJAX.
+
+---
+
+## Stack Tecnológica
+
+* **Ambiente de Execução:** Node.js (ESM Modules)
+* **Framework Backend:** Express
+* **Banco de Dados & ORM:** Sequelize
+* **Comunicação Cliente/Servidor:** API Fetch e XMLHttpRequest (AJAX Clássico)
+* **Manipulação de Arquivos (Upload):** Multer
+
+---
+
+## Instalação e Execução
+Para rodar e testar o projeto localmente para avaliação, execute os seguintes comandos no terminal:
+
+```bash
+# 1. Instalar as dependências do ecossistema Node.js
+npm install
+
+# 2. Inicializar o servidor de desenvolvimento
+npm start
+O servidor estará escutando na porta padrão: http://localhost:3000
+
+Painel de Gerência (Administrativo)
+O painel administrativo centraliza as operações de controle de estoque do sistema (CRUD)
+
+Interface de Acesso: http://localhost:3000/gerencia
+
+Mecanismos Implementados:
+
+Cadastro: Formulário multipart/form-data (Multer) que envia texto e imagem simultaneamente. Possui validação no backend para impedir nomes duplicados.
+
+Busca Preditiva por Similaridade: O input de nome escuta o evento input do teclado e dispara requisições para GET /pocoes/busca_parcial?nome=... a partir de 2 caracteres inseridos, preenchendo automaticamente o formulário para edição.
+
+Edição: Utiliza o meu formulário e só dispara a requisição POST caso não haja poções de mesmo nome no banco de dados.
+
+Remoção por Delegação de Eventos: Seleção visual de cards para exclusão física no banco de dados.
+
+Painel do Cliente
+A interface do cliente final foca na imersão visual e na performance de carregamento utilizando técnicas de renderização assíncrona.
+
+Interface de Acesso: http://localhost:3000/
+
+Mecanismos Implementados:
+
+AJAX Clássico (XMLHttpRequest): A listagem de produtos consome diretamente o endpoint GET /pocoes. O estado da requisição (readyState === 4) é monitorado e os cards são injetados dinamicamente no DOM com tratamento para vitrine vazia.
+
+Interface não-bloqueante (Pointer Events): A moldura que cobre a tela como um elemento de primeiro plano utiliza pointer-events: none no CSS. Isso permite que a árvore/detalhes fiquem acima de tudo sem bloquear os cliques e interações do usuário nos botões do site.
+
+Expansão Dinâmica de Conteúdo: Uso de CSS line-clamp combinado com o seletor :hover no card, permitindo que descrições longas ocultas expandam organicamente a altura do card sem quebrar a estrutura do grid.
+
+📍 Mapeamento de Endpoints para Testes
+Requisições GET (Dados Públicos)
+http://localhost:3000/pocoes - Retorna o array JSON com todas as poções registradas no estoque.
+
+http://localhost:3000/pocoes/busca_parcial?nome=nome_aqui - Retorna correspondências parciais obtidas via operador [Op.substring].
+
+Mutações de Dados (Endpoints de Persistência)
+POST /cadastrar - Registra novos itens com validação exata (findOne).
+
+PUT /editar/:id - Atualiza o registro correspondente ao ID informado.
+
+DELETE /pocoes/:id - Remove o registro fisicamente da base de dados.

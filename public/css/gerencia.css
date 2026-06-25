@@ -1,0 +1,584 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+}
+
+
+#saudacao {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 30px;
+}
+
+
+body {
+    display: flex;
+
+    background-image: url('/images/fundo_site.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* -------------------------------------------------------------------- */
+/* BARRA LATERAL*/
+/* -------------------------------------------------------------------- */
+#logo{
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    align-self: center;
+    padding: 10px;
+    margin: 20px ;
+    cursor: pointer;
+}
+
+.menu{
+    display: flex;
+    flex-direction: column ;
+    background-color: rgba(0, 0, 0, 0.556);
+    color: whitesmoke;
+}
+
+.menu-lateral{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-shadow: 5px 0 15px -3px rgba(0, 0, 0, 0.5);
+    
+    
+    min-height: 100vh;
+    min-width: 200px;
+    
+}
+
+.item-menu {
+    justify-content: center;
+    padding: 30px;
+    
+    color: whitesmoke;
+    list-style-type: none;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item-menu:hover {
+    background-color: rgba(0, 0, 0, 0.525);
+    color: whitesmoke;
+    cursor: pointer;
+}
+
+.item-menu.ativo {
+    background-color: rgba(0, 0, 0, 0.759);
+    color: whitesmoke;
+}
+
+/* -------------------------------------------------------------------- */
+/* CONTEÚDO PRINCIPAL*/
+/* -------------------------------------------------------------------- */
+
+.container {
+    flex: 1;
+}
+
+/* -------------------------------------------------------------------- */
+/* CABEÇALHO DA PAGINA*/
+/* -------------------------------------------------------------------- */
+
+.cabecalho {
+    background-color: rgba(0, 0, 0, 0.525);
+    color: #d4af37;
+    box-shadow: 5px 0 15px -3px rgba(0, 0, 0, 0.5);
+
+    padding: 30px;
+    margin: 20px 0px;
+}
+
+/* -------------------------------------------------------------------- */
+/* AVISO DA PAGINA*/
+/* -------------------------------------------------------------------- */
+
+/* Estilização da frase de estoque vazio */
+.aviso-vazio  {
+    grid-column: 1 / -1; 
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: whitesmoke;
+    background: #342615;
+    
+    padding: 30px 20px;
+    border-radius: 8px;
+    border: 1px dashed #1a0f05;
+    
+    margin: 40px auto;
+    max-width: 500px;
+    width: 100%;
+    
+    
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+    opacity: 0.6;
+}
+
+
+/* -------------------------------------------------------------------- */
+/* SEÇÕES*/
+/* -------------------------------------------------------------------- */
+.secao.oculto {
+    display: none !important;
+}
+
+.secao
+{
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    justify-self: center;
+
+    min-width: 900px;
+    padding: 10px;
+    
+}
+
+.titulo-secao {
+    font-size: 20px;
+    font-weight: 900;
+    padding: 10px;
+}
+
+/* -------------------------------------------------------------------- */
+/* BOTÕES DA PÁGINA*/
+/* -------------------------------------------------------------------- */
+.botao {
+    border: none;
+    outline: none;
+    background-image: url('/images/botao.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    min-width: 150px;
+    background-color: transparent;
+    color: whitesmoke;
+    cursor: pointer;
+    margin-top: 30px;
+    padding: 10px;
+}
+
+#bt-excluir-pocao {
+    width: 150px;
+    align-self: center;
+}
+
+/* -------------------------------------------------------------------- */
+/* SEÇÃO CADASTRO DE POÇÕES (O PERGAMINHO) */
+/* -------------------------------------------------------------------- */
+.secao.cadastro {
+    background-image: url('/images/fundo_form.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%; 
+
+    width: 850px;
+    height: 620px;
+  
+    padding: 65px 95px; 
+    box-sizing: border-box;
+
+    margin: 0 auto; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.formulario
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#nome-fomulario {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px;
+    text-align: center;
+    color: #110901;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    padding: 10px;
+    text-shadow: 1px 1px 0px rgba(214, 175, 55, 0.4); /* Sombra dourada discreta atrás da letra */
+}
+
+.formulario label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #36220f;
+    margin-bottom: 5px;
+    display: block;
+}
+
+#formulario-campo1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+
+#lista-sugestoes {
+    position: absolute; /* faz a lista flutuar por cima do resto do formulário */
+    top: 100%; 
+    left: 0;
+    width: 100%;
+    z-index: 10; /* garante que ela fique por cima de tudo na tela */
+    
+    background-color: #ecdab9;
+    border: 1px solid #7c6244;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    
+    max-height: 140px; /* limita a altura (cabe umas 3 ou 4 poções) */
+    overflow-y: auto; /*  cria a barra de rolagem se passar do limite */
+    
+    list-style-type: none;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3); /* Sombra para destacar que está flutuando */
+}
+
+
+#lista-sugestoes::-webkit-scrollbar {
+    width: 6px;
+}
+
+#lista-sugestoes::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#lista-sugestoes::-webkit-scrollbar-thumb {
+    background-color: #7c6244;
+    border-radius: 3px;
+}
+
+.item-sugestao {
+    padding: 10px 12px;
+    color: #36220f;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(124, 98, 68, 0.2); /* Linha divisória suave */
+    transition: background-color 0.2s ease;
+}
+
+/* Tira a linha do último item da lista */
+.item-sugestao:last-child {
+    border-bottom: none;
+}
+
+.item-sugestao:hover {
+    background-color: rgba(212, 175, 55, 0.3); /* Fundo dourado suave */
+    color: #1a0f05;
+    font-weight: bold;
+}
+
+#espaco-texto
+{
+    display: flex;
+    flex: 1; 
+    gap: 25px;
+
+    
+}
+
+#espaco-texto > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 2px;
+
+    color: #1a0f05;
+    background-color: rgba(74, 51, 25, 0.08); /* Mesmo fundo sólido dos seus inputs */
+    border: 1px solid #7c6244;
+    border-radius: 4px;
+
+    position: relative;
+}
+
+
+#espaco-imagem {
+    display: flex;
+    justify-content: center;
+    width: 100%; /
+}
+
+
+.botao-upload
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px; 
+    
+
+    font-family: 'EB Garamond', serif; 
+    font-style: italic;
+    font-weight: 500; 
+    color: #34261569;
+    opacity: 0.7;
+    background-color: rgba(74, 25, 27, 0.08); 
+    border: 1px solid #7c6244;
+    border-radius: 4px;
+    padding: 15px;
+    cursor: pointer;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+
+#img-upload
+{
+    width: 30px;
+    border-radius: 4px;
+    object-fit: contain; /* Garante que a imagem não distorça */
+}
+
+#fimagem {
+    display: none !important;
+}
+
+.botao-upload {
+
+    font-family: 'EB Garamond', serif; 
+    font-style: italic;
+    font-weight: 500; 
+    color: #34261569;
+    opacity: 0.7;
+
+    background-color: rgba(74, 25, 27, 0.08); 
+    border: 1px solid #7c6244;
+    border-radius: 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    
+    cursor: pointer;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+
+#img-upload {
+    width: 30px;
+    border-radius: 4px;
+}
+
+/* Efeito ao passar o mouse */
+.botao-upload:hover {
+    background-color: rgba(212, 175, 55, 0.08);
+    border-color: #d4af37;
+    color: #8a6d29;
+}
+
+.formulario input[type="text"],
+.formulario input[type="number"],
+.formulario textarea 
+{
+    background-color: transparent; 
+    border: none;
+    
+    padding: 10px 12px;
+    outline: none;
+}
+
+.formulario input[type="text"]::placeholder,
+.formulario input[type="number"]::placeholder,
+.formulario textarea::placeholder {
+    font-family: 'EB Garamond', serif; 
+    font-style: italic;
+    font-weight: 500; 
+    color: #342615; 
+    opacity: 0.7;
+}
+
+.formulario input[type="text"]:focus,
+.formulario input[type="number"]:focus,
+.formulario textarea:focus {
+    background-color: rgba(212, 175, 55, 0.08); /* Tom levemente dourado ao digitar */
+    border-color: #d4af37; /* Borda brilha em dourado rococó */
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1), 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+#fdescricao
+{
+    width: 100%;
+    height: 90px;
+    resize: none; 
+}
+
+#formulario-campo2
+{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    color: #1a0f05;
+    background-color: rgba(74, 51, 25, 0.08); /* Mesmo fundo sólido dos seus inputs */
+    border: 1px solid #7c6244;
+    border-radius: 4px;
+}
+
+#formulario-envio
+{
+    display: flex;
+    justify-content:flex-end; 
+}
+
+
+
+#fenviar:hover {
+    color: #1d1103;
+}
+
+/* -------------------------------------------------------------------- */
+/* CARDS DE POÇÃO */
+/* -------------------------------------------------------------------- */
+
+.cartao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* distribui o nome em cima, imagem no meio, preço embaixo */
+    
+    background-color: rgba(0, 0, 0, 0.6); 
+    color: antiquewhite;
+
+   
+    width: 190px; 
+    height: 200px; 
+    
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #7c6244;
+}
+
+/* Centraliza os textos dentro do card */
+.nome-pocao, .preco-pocao {
+    text-align: center;
+    margin: 0;
+}
+
+.nome-pocao {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.preco-pocao {
+    color: #d4af37; 
+}
+
+.cartao.selecionado-exclusao 
+{
+    border: 3px solid #b22222 !important; 
+    box-shadow: 0px 0px 15px rgba(178, 34, 34, 0.5);
+    transform: scale(1.02);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+/* -------------------------------------------------------------------- */
+/* CONTAINER DOS CARDS (O ALINHAMENTO) */
+/* -------------------------------------------------------------------- */
+
+.cartoes 
+{
+    display: flex;
+    flex-wrap: wrap; /* faz os cards irem para a linha de baixo quando faltar espaço */
+    gap: 25px;
+    padding: 20px;
+    justify-content: flex-start; /* alinha os cards começando pela esquerda */
+    width: 100%;
+}
+
+/* -------------------------------------------------------------------- */
+/* AJUSTE NA SEÇÃO PARA OS CARDS CABEREM */
+/* -------------------------------------------------------------------- */
+
+.secao.estoque, .secao.exclusao 
+{
+    display: flex;
+    flex-direction: column;
+    min-width: 900px;
+    height: auto; 
+    background: transparent; 
+}
+
+/* -------------------------------------------------------------------- */
+/* MOLDURA E SOBREPOSIÇÃO*/
+/* -------------------------------------------------------------------- */
+
+.moldura-imagem 
+{
+    position: relative;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin: 5px 0;
+}
+
+.moldura-imagem img:last-child 
+{
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%); /* centraliza na horizontal */
+    width: 120px; /* largura da tora */
+    height: 35px; /* altura da tora */
+    object-fit: contain;
+    z-index: 1; /* fica atrás */
+}
+
+/* A Poção (Frasco) */
+#imagem-pocao 
+{
+    position: absolute;
+    
+    bottom: 22px; 
+    
+    left: 50%;
+    transform: translateX(-50%);
+   
+    height: 65px; 
+    width: auto;
+    
+    object-fit: contain;
+    z-index: 2; /* fica na frente */
+    filter: drop-shadow(0px 4px 5px rgba(0, 0, 0, 0.6)); 
+}
+
+.preco-pocao 
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px; 
+    color: #d4af37;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.icone-moeda 
+{
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    
+    filter: drop-shadow(0px 1px 3px rgba(212, 175, 55, 0.6)); 
+}
